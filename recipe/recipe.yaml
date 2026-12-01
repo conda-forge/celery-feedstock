@@ -3,8 +3,6 @@ schema_version: 1
 context:
   name: celery
   version: "5.7.0"
-  # celery 5.6 depends on kombu >=5.6, which requires Python >=3.10
-  python_min: "3.10"
 
 package:
   name: ${{ name|lower }}
@@ -29,16 +27,16 @@ requirements:
     - setuptools
   run:
     - python >=${{ python_min }}
-    - billiard >=4.2.1,<5.0
-    - kombu >=5.6.0
+    - billiard >=4.3.2
+    - kombu >=5.7.0
     - vine >=5.1.0,<6.0
-    - click >=8.1.2,<9.0
-    - click-didyoumean >=0.3.0
-    - click-repl >=0.2.0
-    - click-plugins >=1.1.1
-    - python-dateutil >=2.8.2
+    - click >=8.3.1,<9.0
+    - click-didyoumean >=0.3.1
+    - click-repl >=0.4.1
+    - click-plugins >=1.1.1.2
+    - python-dateutil ==2.9.0.post0
     - tzlocal
-    - exceptiongroup >=1.3.0
+    - exceptiongroup >=1.3.1
 
 tests:
   - python:
